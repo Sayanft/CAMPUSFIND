@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/portal-layout :: layout(~{::title}, 'report', ~{::main})}">
+<head><title>Report an item | CAMPUSFIND</title></head>
+<body><main>
+<section class="page-hero compact"><div><p class="eyebrow">ADD TO THE CAMPUS BOARD</p><h1>Make a<br><em>report.</em></h1><p>Give enough detail to help the right person recognise the item. Do not publish private identifiers or sensitive details.</p></div><div class="hero-stamp">01<br><span>REPORT</span></div></section>
+<div class="form-shell"><form class="report-form" method="post" th:action="@{/report}">
+<div class="form-intro"><h2>Item details</h2><p>Fields marked * are required.</p></div>
+<div class="field-grid"><label>Report type *<select name="reportType" id="reportType" required><option value="LOST">I lost an item</option><option value="FOUND">I found an item</option></select></label><label>Category *<select name="category" required><option>Electronics</option><option>Keys</option><option>ID Card</option><option>Bottle</option><option>Accessories</option><option>Books</option><option>Clothing</option><option>Other</option></select></label>
+<label class="wide">Item name *<input name="title" maxlength="100" placeholder="e.g. Black wireless headphones" required></label>
+<label class="wide">Description *<textarea name="description" rows="4" maxlength="1200" placeholder="Colour, shape, case, stickers or other recognisable details..." required></textarea></label>
+<label>Campus location *<input name="location" maxlength="120" placeholder="e.g. Central Library" required></label><label>Date *<input type="date" name="eventDate" th:value="${today}" required></label>
+</div>
+<div class="verification-box" id="verificationBox"><p class="eyebrow">PRIVATE OWNERSHIP CHECK</p><h3>Set a question only the real owner can answer</h3><p>This answer stays in the database and is not shown on the public report card.</p><label>Verification question *<input name="verificationQuestion" id="verificationQuestion" placeholder="e.g. What sticker is inside the lid?"></label><label>Correct answer *<input name="verificationAnswer" id="verificationAnswer" placeholder="The answer known by the finder"></label></div>
+<div class="form-intro"><h2>Your contact</h2><p>Used for project demonstration only.</p></div><div class="field-grid"><label>Your name *<input name="reporterName" maxlength="80" required></label><label>Email *<input type="email" name="reporterEmail" maxlength="140" required></label></div>
+<div class="form-actions"><span>Local academic demo · No email notification is sent.</span><button class="button primary" type="submit">Submit report <b>↗</b></button></div>
+</form></div>
+</main></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(pageTitle, active, content)">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:replace="${pageTitle}">CAMPUSFIND</title>
+  <link rel="stylesheet" th:href="@{/css/portal.css}">
+</head>
+<body>
+<header class="site-head">
+  <a class="wordmark" th:href="@{/}"><span class="mark">C</span><span>CAMPUS<span class="light">FIND</span></span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a th:href="@{/browse}" th:classappend="${active == 'browse'} ? ' active' : ''">Browse</a>
+    <a th:href="@{/report}" th:classappend="${active == 'report'} ? ' active' : ''">Report</a>
+    <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? ' active' : ''">Dashboard</a>
+    <a th:href="@{/admin}" th:classappend="${active == 'admin'} ? ' active' : ''">Admin</a>
+  </nav>
+  <a class="head-cta" th:href="@{/report}">＋ New report</a>
+</header>
+<main class="page-wrap" th:replace="${content}"></main>
+<footer class="site-foot"><span>CAMPUSFIND / SMART LOST &amp; FOUND</span><span>Academic demonstration · Sample entries are labelled</span><a th:href="@{/}">Home ↑</a></footer>
+<script th:src="@{/js/portal.js}"></script>
+</body></html>

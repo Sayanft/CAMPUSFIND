@@ -1,0 +1,136 @@
+/* =========================================================
+   CAMPUSFIND design tokens: "Wayfinding"
+   Campus signage meets lost-property tags.
+   Every colour, size and timing used by the site lives here.
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Palette ---------- */
+  --concrete: #e8ebf0;        /* page background */
+  --concrete-deep: #dde1e9;   /* quiet panels on concrete */
+  --ink: #0b1030;             /* text and strong lines */
+  --ink-soft: #3a4163;        /* secondary text */
+  --ink-mute: #5b6283;        /* tertiary text */
+  --cobalt: #2036e8;          /* signage blue: found items, big colour blocks */
+  --cobalt-deep: #1527b8;     /* hover and pressed state on cobalt */
+  --on-cobalt: #f4f6ff;       /* text on cobalt */
+  --orange: #ff6b2c;          /* the thread: lost items and matches */
+  --orange-deep: #e24e10;
+  --green: #0fa678;           /* returned items */
+  --error: #c4122f;           /* form errors */
+
+  /* ---------- What the colours mean ---------- */
+  --lost: var(--orange);
+  --found: var(--cobalt);
+  --thread: var(--orange);
+  --returned: var(--green);
+
+  /* ---------- Surface (these change inside .theme-* sections) ---------- */
+  --bg: var(--concrete);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --fg-mute: var(--ink-mute);
+  --rule: rgba(11, 16, 48, 0.14);
+  --rule-strong: rgba(11, 16, 48, 0.34);
+  --focus: var(--cobalt);
+  --link-hover: var(--cobalt);
+
+  /* ---------- Typography ---------- */
+  --font: "Archivo", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font);
+  --font-body: var(--font);
+
+  --wdth-display: 68%;   /* tall, narrow, signage-style headlines */
+  --wght-display: 800;
+  --wdth-title: 85%;     /* smaller titles */
+  --wght-title: 700;
+
+  --step--1: clamp(0.8rem, 0.77rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
+  --step-3: clamp(2.2rem, 1.6rem + 3vw, 4rem);
+  --step-4: clamp(2.6rem, 1.6rem + 5vw, 5.5rem);
+  --step-5: clamp(3.5rem, 1.5rem + 9vw, 9rem);
+  --step-6: clamp(4.5rem, 1rem + 14vw, 14rem);   /* the giant hero size */
+  --measure: 62ch;                                /* comfortable line length */
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+  --space-9: 8rem;
+
+  /* ---------- Shape and layout ---------- */
+  --radius-s: 0.25rem;
+  --radius-m: 0.625rem;
+  --radius-pill: 999px;
+  --container: 74rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 4.25rem;
+  --tap: 2.75rem;                                 /* minimum touch target */
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+
+  /* ---------- Layers ---------- */
+  --z-header: 50;
+  --z-modal: 100;
+  --z-toast: 120;
+}
+
+/* ---------- Surface themes: wrap a section in one of these classes ---------- */
+.theme-cobalt {
+  --bg: var(--cobalt);
+  --fg: var(--on-cobalt);
+  --fg-soft: rgba(244, 246, 255, 0.9);
+  --fg-mute: rgba(244, 246, 255, 0.78);
+  --rule: rgba(244, 246, 255, 0.22);
+  --rule-strong: rgba(244, 246, 255, 0.5);
+  --focus: var(--on-cobalt);
+  --link-hover: #ffffff;
+}
+
+.theme-ink {
+  --bg: var(--ink);
+  --fg: var(--concrete);
+  --fg-soft: rgba(232, 235, 240, 0.82);
+  --fg-mute: rgba(232, 235, 240, 0.66);
+  --rule: rgba(232, 235, 240, 0.18);
+  --rule-strong: rgba(232, 235, 240, 0.45);
+  --focus: var(--orange);
+  --link-hover: var(--orange);
+}
+
+/* =========================================================
+   TEMPORARY BRIDGE (deleted in Task 5)
+   The old homepage files still use the old dark-theme names.
+   These lines translate them to the new light look so the
+   site stays readable while we rebuild it piece by piece.
+   ========================================================= */
+:root {
+  --ink-950: var(--concrete);
+  --ink-900: #dde1e9;
+  --ink-800: #d2d7e1;
+  --ink-700: #c4cad7;
+  --paper: var(--ink);
+  --paper-dim: var(--ink-soft);
+  --paper-mute: var(--ink-mute);
+  --line: var(--rule);
+  --line-strong: var(--rule-strong);
+  --font-mono: var(--font);
+  --radius: var(--radius-m);
+  --radius-sm: var(--radius-s);
+}

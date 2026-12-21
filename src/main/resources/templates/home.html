@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e9edf2">
+  <meta name="description" content="CAMPUSFIND — a smarter campus lost and found experience.">
+  <title>CAMPUSFIND — Lost is not the end.</title>
+  <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/premium-home.css">
+  <script src="/js/premium-showcase.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CAMPUSFIND home">
+      <span class="brand-mark"><i></i><b></b></span>
+      <span>CAMPUS<span class="brand-light">FIND</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/browse">Browse</a>
+      <a href="/report">Report</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/admin">Admin</a>
+    </nav>
+    <a class="nav-cta" href="/report">Report an item <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="experience">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE CAMPUS LOST &amp; FOUND EXPERIENCE <span class="eyebrow-index">NO. 001 / 2026</span></div>
+        <h1>LOST IS<br><span class="outline-word">NOT THE</span><br><span class="orange-word">END.</span></h1>
+        <p class="hero-intro">A better way to bring the things that matter back to the people they belong to. Designed for campus. Built around trust.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="/browse">Browse reports <span>↗</span></a>
+          <a class="text-link" href="/report">Report an item <span>＋</span></a>
+        </div>
+        <div class="hero-footnote"><span class="foot-line"></span><span>EVERY OBJECT HAS A WAY BACK.</span></div>
+      </div>
+
+      <div class="showcase-wrap">
+        <div class="showcase-topline"><span>01 / OBJECT STUDY</span><span>INTERACTIVE 3D LAB</span><span class="live-mark"><i></i> LIVE VIEW</span></div>
+        <div class="showcase" id="showcase">
+          <div class="stage-glow"></div>
+          <div class="stage-crosshair crosshair-a"></div><div class="stage-crosshair crosshair-b"></div>
+          <div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
+          <div class="stage-axis axis-x"></div><div class="stage-axis axis-y"></div>
+          <canvas id="objectCanvas" aria-label="Interactive three-dimensional object model. Drag to rotate the object."></canvas>
+          <div class="stage-shadow"></div>
+          <div class="stage-caption"><span class="caption-kicker">NOW EXPLORING</span><strong id="modelName">STUDIO HEADPHONES</strong><span id="modelDescription">A sound worth finding again.</span></div>
+          <div class="stage-counter"><strong id="modelNumber">01</strong><span>/ 06</span></div>
+          <div class="drag-hint"><span class="drag-icon">↔</span> DRAG TO ROTATE</div>
+          <div class="stage-side-note">CAMPUS OBJECT ARCHIVE<br>COLLECTION / 2026</div>
+        </div>
+        <div class="object-selector" role="group" aria-label="Choose an object to view">
+          <button class="object-choice is-active" type="button" data-model="headphones" aria-pressed="true"><span class="choice-number">01</span><span>Headphones</span><i></i></button>
+          <button class="object-choice" type="button" data-model="phone" aria-pressed="false"><span class="choice-number">02</span><span>Phone</span><i></i></button>
+          <button class="object-choice" type="button" data-model="id" aria-pressed="false"><span class="choice-number">03</span><span>Student ID</span><i></i></button>
+          <button class="object-choice" type="button" data-model="keys" aria-pressed="false"><span class="choice-number">04</span><span>Keys</span><i></i></button>
+          <button class="object-choice" type="button" data-model="bottle" aria-pressed="false"><span class="choice-number">05</span><span>Bottle</span><i></i></button>
+          <button class="object-choice" type="button" data-model="watch" aria-pressed="false"><span class="choice-number">06</span><span>Watch</span><i></i></button>
+        </div>
+      </div>
+      <div class="hero-bottomline"><span>IDENTIFY. CONNECT. RETURN.</span><span>SCROLL TO EXPLORE <b>↓</b></span><span>BUILT FOR CAMPUS COMMUNITIES</span></div>
+    </section>
+
+    <section class="manifesto" id="objects">
+      <div class="section-tag"><span>02</span> A SMALL THING. A BIG DEAL.</div>
+      <div class="manifesto-grid">
+        <h2>IT'S NEVER<br><em>JUST</em> AN OBJECT.</h2>
+        <div class="manifesto-copy"><p>A student ID is access. A phone is a thousand memories. A set of keys is the way home. CAMPUSFIND treats every report like it belongs to a real person — because it does.</p><div class="manifesto-stamp">THE THREAD<br><strong>CONNECTS<br>THEM.</strong></div></div>
+      </div>
+      <div class="object-ribbon"><span>HEADPHONES</span><b>✳</b><span>STUDENT ID</span><b>✳</b><span>KEYS</span><b>✳</b><span>PHONE</span><b>✳</b><span>WATCH</span><b>✳</b><span>BOTTLE</span></div>
+    </section>
+
+    <section class="process-section" id="process">
+      <div class="section-tag light-tag"><span>03</span> THE JOURNEY BACK</div>
+      <div class="process-heading"><h2>FOUR STEPS.<br><span>ONE LESS</span> LOST THING.</h2><p>From the first report to the final handover, every step has a purpose — and every match has a reason.</p></div>
+      <div class="process-line" aria-label="Four steps: report, match, verify, return">
+        <article class="process-step"><span class="step-no">01 / REPORT</span><div class="step-symbol symbol-report"><span>＋</span></div><h3>Make it known.</h3><p>Log what went missing or what you found. Add the details that help the right person recognise it.</p><span class="step-track"></span></article>
+        <article class="process-step"><span class="step-no">02 / MATCH</span><div class="step-symbol symbol-match"><span>↗</span></div><h3>Find the link.</h3><p>Compare category, keywords, location and date to surface reports that may belong together.</p><span class="step-track"></span></article>
+        <article class="process-step"><span class="step-no">03 / VERIFY</span><div class="step-symbol symbol-verify"><span>◇</span></div><h3>Prove it's yours.</h3><p>Private verification questions help distinguish the real owner from someone making a guess.</p><span class="step-track"></span></article>
+        <article class="process-step"><span class="step-no">04 / RETURN</span><div class="step-symbol symbol-return"><span>✓</span></div><h3>Close the loop.</h3><p>Confirm the handover and keep a record, so an item's journey has a proper ending.</p><span class="step-track"></span></article>
+      </div>
+    </section>
+
+    <section class="matching-section" id="matching">
+      <div class="section-tag"><span>04</span> INTELLIGENCE WITH TRANSPARENCY</div>
+      <div class="matching-grid">
+        <div class="matching-copy"><h2>A MATCH<br>SHOULD MAKE<br><span>SENSE.</span></h2><p>Not a mystery score. CAMPUSFIND is designed to show the signals behind a possible match — so students and admins can understand why two reports were connected.</p><a href="/browse" class="underline-link">View live reports <span>↗</span></a></div>
+        <div class="match-card">
+          <div class="match-card-top"><span>ILLUSTRATIVE MATCH / 0007</span><span class="match-pill"><i></i> POTENTIAL MATCH</span></div>
+          <div class="match-pair"><div><span class="item-type lost-type">LOST REPORT</span><strong>Black key ring</strong><small>Library steps · 18 Dec</small></div><div class="pair-link">↔</div><div><span class="item-type found-type">FOUND REPORT</span><strong>Keys with black loop</strong><small>Central library · 19 Dec</small></div></div>
+          <div class="score-block"><div><span>DEMO MATCH SIGNAL</span><strong>86<small>/100</small></strong></div><div class="score-meter"><i></i></div></div>
+          <div class="factor-list"><div><span>Category similarity</span><b>30 / 30</b><i style="--w:100%"></i></div><div><span>Description keywords</span><b>22 / 25</b><i style="--w:88%"></i></div><div><span>Location proximity</span><b>18 / 25</b><i style="--w:72%"></i></div><div><span>Date proximity</span><b>16 / 20</b><i style="--w:80%"></i></div></div>
+          <p class="demo-note">CONCEPT PREVIEW — sample reports and score shown for design demonstration only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="start-section" id="start">
+      <div class="start-orbit orbit-a"></div><div class="start-orbit orbit-b"></div>
+      <div class="section-tag light-tag"><span>05</span> BRING THE STORY BACK</div>
+      <div class="start-content"><p>THE CAMPUS IS A COMMUNITY.</p><h2>LET'S GET<br><em>THINGS</em><br>BACK.</h2><span>One connected place for lost reports, found items and verified returns.</span></div>
+      <a class="start-button" href="/report"><span>START A REPORT</span><b>↗</b></a>
+      <div class="start-bottom"><span>CAMPUSFIND / ACADEMIC PROJECT</span><span>EVERY LOST STORY DESERVES A RETURN.</span><span>JAVA · SPRING BOOT · THYMELEAF</span></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="/"><span class="brand-mark"><i></i><b></b></span><span>CAMPUS<span class="brand-light">FIND</span></span></a><span>DESIGNED TO CONNECT WHAT'S LOST WITH WHAT'S FOUND.</span><a href="#experience">BACK TO TOP ↑</a></footer>
+</body>
+</html>

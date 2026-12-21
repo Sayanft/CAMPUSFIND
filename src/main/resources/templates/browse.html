@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/portal-layout :: layout(~{::title}, 'browse', ~{::main})}">
+<head><title>Browse reports | CAMPUSFIND</title></head>
+<body><main>
+<section class="page-hero"><div><p class="eyebrow">THE CAMPUS BOARD / LIVE RECORDS</p><h1>Find what<br><em>belongs.</em></h1><p>Browse reported lost and found items. Potential matches are calculated from category, keywords, location and date.</p></div><a class="button primary" th:href="@{/report}">＋ Report an item</a></section>
+<div class="stat-row"><div><strong th:text="${lostCount}">0</strong><span>Lost reports</span></div><div><strong th:text="${foundCount}">0</strong><span>Found reports</span></div><div><strong th:text="${#lists.size(matches)}">0</strong><span>Suggested matches</span></div></div>
+<div class="notice success" th:if="${param.created}">Your report has been saved successfully.</div>
+<div class="notice" th:if="${param.claimUnavailable}">That item is not available for a new claim.</div>
+<div class="toolbar"><div><p class="eyebrow">REPORT ARCHIVE</p><h2>Recent reports</h2></div><div class="filters"><input id="reportSearch" type="search" placeholder="Search item, category or location..."><select id="typeFilter"><option value="ALL">All reports</option><option value="LOST">Lost only</option><option value="FOUND">Found only</option></select></div></div>
+<div class="report-grid" id="reportGrid">
+  <article class="report-card" th:each="r : ${reports}" th:attr="data-search=${r.title + ' ' + r.category + ' ' + r.location + ' ' + r.description},data-type=${r.reportType}">
+    <div class="card-top"><span class="type-pill" th:classappend="${r.reportType == 'LOST'} ? ' lost' : ' found'" th:text="${r.reportType}">LOST</span><span class="status" th:text="${r.status}">OPEN</span></div>
+    <p class="card-index" th:text="${r.sampleData ? 'SAMPLE ENTRY / ' + r.id : 'REPORT / ' + r.id}">REPORT</p>
+    <h3 th:text="${r.title}">Black key ring</h3><p class="card-desc" th:text="${r.description}">Description</p>
+    <div class="card-meta"><span>⌖ <b th:text="${r.location}">Library</b></span><span>▦ <b th:text="${r.eventDate}">Date</b></span><span>◈ <b th:text="${r.category}">Category</b></span></div>
+    <a class="card-action" th:if="${r.reportType == 'FOUND' and r.status == 'OPEN'}" th:href="@{/claim/{id}(id=${r.id})}">Verify ownership <span>↗</span></a>
+    <span class="card-action muted" th:if="${r.reportType == 'LOST' or r.status != 'OPEN'}">Record <span>✓</span></span>
+    <small class="sample-label" th:if="${r.sampleData}">Illustrative sample data</small>
+  </article>
+</div>
+<div class="empty-state" id="emptyState" hidden>No reports match this filter.</div>
+<section class="match-section"><div class="section-head"><div><p class="eyebrow">RULE-BASED SUGGESTIONS</p><h2>Possible connections</h2></div><p>Transparent score / 100</p></div>
+<div class="match-list" th:if="${!#lists.isEmpty(matches)}"><article class="match-row" th:each="m : ${matches}"><div class="match-score"><strong th:text="${m.score}">86</strong><small>/100</small></div><div class="match-details"><span class="pair-name"><b th:text="${m.lost.title}">Lost item</b> <i>↔</i> <b th:text="${m.found.title}">Found item</b></span><small th:text="${m.reason}">Reasons</small></div><span class="match-tag">POTENTIAL MATCH</span></article></div>
+<p class="empty-note" th:if="${#lists.isEmpty(matches)}">No likely pair found yet. Add more detail to reports to improve matching.</p></section>
+</main></body></html>

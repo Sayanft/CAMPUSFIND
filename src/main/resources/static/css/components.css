@@ -1,0 +1,276 @@
+/* =========================================================
+   CAMPUSFIND components: icons, masthead, buttons, stamps,
+   section basics, footer. Shared by every page.
+   ========================================================= */
+
+/* ---------- Icons (the sprite lives in layout.html) ---------- */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon--lg { width: 2.75rem; height: 2.75rem; }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--concrete);
+  border-bottom: 2px solid var(--ink);
+}
+.masthead__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-height: calc(var(--header-h) - 2px);
+  padding-inline: var(--gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { color: var(--ink); }
+.brand__tile {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  background: var(--cobalt);
+  border-radius: var(--radius-s);
+  transition: transform var(--dur) var(--ease-snap);
+}
+.brand:hover .brand__tile { transform: rotate(-6deg) scale(1.06); }
+.brand__tile svg { width: 1.7rem; height: 1.7rem; }
+.b-ring { fill: none; stroke: var(--orange); stroke-width: 3; }
+.b-dot { fill: var(--on-cobalt); }
+.b-thread { fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; }
+.brand__word {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Navigation ---------- */
+.mainnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mainnav a:not(.btn) {
+  position: relative;
+  display: block;
+  padding: 0.6rem 0.9rem;
+  color: var(--fg-soft);
+  font-size: 0.97rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mainnav a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.25rem;
+  height: 3px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+.mainnav a:not(.btn):hover,
+.mainnav a.is-active { color: var(--ink); }
+.mainnav a:not(.btn):hover::after,
+.mainnav a.is-active::after { transform: scaleX(1); }
+.mainnav .btn { margin-left: var(--space-3); }
+
+/* Mobile menu button (shown only on small screens, only with JavaScript) */
+.menu-btn { display: none; }
+
+@media (max-width: 55.99rem) {
+  .js .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: var(--tap);
+    padding: 0 1rem;
+    background: var(--ink);
+    color: var(--concrete);
+    border: 0;
+    border-radius: var(--radius-s);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-btn__bars {
+    position: relative;
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    background: currentColor;
+    transition: background var(--dur-fast);
+  }
+  .menu-btn__bars::before,
+  .menu-btn__bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease-out), top var(--dur) var(--ease-out);
+  }
+  .menu-btn__bars::before { top: -6px; }
+  .menu-btn__bars::after { top: 6px; }
+  .masthead.is-open .menu-btn__bars { background: transparent; }
+  .masthead.is-open .menu-btn__bars::before { top: 0; transform: rotate(45deg); }
+  .masthead.is-open .menu-btn__bars::after { top: 0; transform: rotate(-45deg); }
+
+  /* The menu becomes a full-screen cobalt sign board */
+  .js .mainnav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: var(--space-6) var(--gutter) var(--space-8);
+    overflow-y: auto;
+    background: var(--cobalt);
+    color: var(--on-cobalt);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.75rem);
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), visibility 0s linear var(--dur);
+  }
+  .js .masthead.is-open .mainnav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .js .mainnav ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .js .mainnav a:not(.btn) {
+    padding: 0.4rem 0;
+    color: var(--on-cobalt);
+    font-size: var(--step-3);
+    font-weight: 800;
+    font-stretch: 68%;
+    line-height: 1.1;
+    border-bottom: 2px solid rgba(244, 246, 255, 0.28);
+  }
+  .js .mainnav a:not(.btn)::after { display: none; }
+  .js .mainnav .btn { width: 100%; margin: var(--space-5) 0 0; }
+}
+html.nav-open { overflow: hidden; }
+
+/* ---------- Buttons: sharp signage tiles that lift on hover ---------- */
+.btn {
+  --b-bg: var(--concrete);
+  --b-fg: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: var(--tap);
+  padding: 0.7rem 1.3rem;
+  background: var(--b-bg);
+  color: var(--b-fg);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-s);
+  box-shadow: 0 0 0 0 var(--ink);
+  font-size: 0.97rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-snap), box-shadow var(--dur-fast) var(--ease-snap), background var(--dur-fast), color var(--dur-fast);
+}
+.btn:hover {
+  color: var(--b-fg);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+.btn:active { transform: none; box-shadow: none; }
+.btn .icon { transition: transform var(--dur) var(--ease-out); }
+.btn:hover .icon { transform: translateX(3px); }
+
+.btn--primary { --b-bg: var(--orange); }
+.btn--cobalt { --b-bg: var(--cobalt); --b-fg: var(--on-cobalt); }
+.btn--ink { --b-bg: var(--ink); --b-fg: var(--concrete); }
+.btn--ink:hover { box-shadow: 4px 4px 0 0 var(--concrete); }
+.btn--ghost { --b-bg: transparent; --b-fg: var(--fg); border-color: var(--fg); }
+.btn--ghost:hover { --b-bg: var(--fg); --b-fg: var(--bg); }
+.btn--small { min-height: 2.35rem; padding: 0.4rem 0.95rem; font-size: 0.9rem; }
+
+/* ---------- Stamps: status labels, like lost-property rubber stamps ---------- */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  font-size: var(--step--1);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+.stamp--lost { background: var(--orange); }
+.stamp--found { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); }
+.stamp--returned { background: var(--green); }
+.stamp--disputed,
+.stamp--rejected { color: var(--error); border-color: var(--error); }
+
+/* ---------- Section basics ---------- */
+.section { padding-block: clamp(4rem, 9vw, 8rem); }
+.section__head {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+.section__head h2 { font-size: var(--step-4); }
+.section__lead { max-width: 36rem; color: var(--fg-soft); font-size: var(--step-1); line-height: 1.4; }
+
+/* ---------- Footer ---------- */
+.footer { padding-block: var(--space-8) var(--space-6); }
+.footer__grid { display: grid; gap: var(--space-7); }
+@media (min-width: 48rem) { .footer__grid { grid-template-columns: 2fr 1fr 1fr; } }
+.footer__word {
+  font-size: var(--step-4);
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+.footer__tag { margin-top: var(--space-3); color: var(--fg-soft); }
+.footer h3 { color: var(--fg-mute); font-size: var(--step--1); font-stretch: 100%; font-weight: 600; }
+.footer ul { display: grid; gap: 0.4rem; margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.footer a { text-decoration: none; }
+.footer__note {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+  color: var(--fg-mute);
+  font-size: var(--step--1);
+}

@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/portal-layout :: layout(~{::title}, 'browse', ~{::main})}">
+<head><title>Verify ownership | CAMPUSFIND</title></head>
+<body><main>
+<section class="page-hero compact"><div><p class="eyebrow">OWNERSHIP VERIFICATION / REPORT <span th:text="${report.id}">01</span></p><h1>Is it<br><em>yours?</em></h1><p>Answer the private question set by the finder. A correct answer is sent to admin review; it does not automatically release the item.</p></div><div class="hero-stamp">03<br><span>VERIFY</span></div></section>
+<div class="form-shell"><div class="claim-item"><span class="type-pill found">FOUND ITEM</span><h2 th:text="${report.title}">Item title</h2><p th:text="${report.description}">Description</p><div class="card-meta"><span>⌖ <b th:text="${report.location}">Location</b></span><span>▦ <b th:text="${report.eventDate}">Date</b></span></div></div>
+<form class="report-form" method="post" th:action="@{/claim/{id}(id=${report.id})}"><div class="field-grid"><label>Your name *<input name="claimantName" required maxlength="80"></label><label>Email *<input name="claimantEmail" type="email" required maxlength="140"></label><label class="wide">Finder's private question *<strong class="question-text" th:text="${report.verificationQuestion}">Question</strong><input name="answer" required maxlength="240" placeholder="Your answer"></label></div><div class="form-actions"><span>Answer is checked by the server. Admin reviews verified claims.</span><button class="button primary" type="submit">Submit claim ↗</button></div></form></div>
+</main></body></html>
